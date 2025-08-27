@@ -1,0 +1,209 @@
+<html>
+  <head>
+    <title>Scramble Quest</title>
+    <script type="module" src="webxr.mjs"></script>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://unpkg.com/super-hands/dist/super-hands.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.1.0/dist/aframe-physics-system.js"></script>
+    <script src="https://unpkg.com/aframe-event-set-component@^4.1.1/dist/aframe-event-set-component.min.js"></script>
+    <script src="https://unpkg.com/aframe-physics-extras/dist/aframe-physics-extras.min.js"></script>
+    <script src="https://unpkg.com/aframe-environment-component@1.3.2/dist/aframe-environment-component.min.js"></script>
+    <script src="random-letters.js"></script>
+    <script src="
+https://cdn.jsdelivr.net/npm/ratk@0.3.0/build/ratk.min.js
+"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/aframe-xr-room-physics@0.0.1/dist/xr-room-physics.min.js"></script> -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/aframe-ball-blaster@0.0 .1/index.min.js"></script> -->
+    <script src="random-color.js"></script>
+    <script src="snap.js"></script>
+    <script src="intersection-spawn.js"></script>
+
+    <script>
+      //color randomizer
+      // turn controller's physics presence on only while button held down
+      AFRAME.registerComponent('phase-shift', {
+        init: function () {
+          var el = this.el
+          el.addEventListener('gripdown', function () {
+            el.setAttribute('collision-filter', {collisionForces: true})
+          })
+          el.addEventListener('gripup', function () {
+            el.setAttribute('collision-filter', {collisionForces: false})
+          })
+        }
+      })
+    </script>
+  </head>
+  <body>
+   
+    <a-scene webxr="requiredFeatures: plane-detection,local-floor"
+            real-world-meshing="filter: table; meshesEnabled: true; planeMixin: xrplane ; meshMixin:table"
+            renderer="sortObjects: true"
+            physics="debug: true"
+            xr-room-physics="debug: true">
+      <a-assets>
+        <a-asset-item id="model-A" src="3D_Letters/A.glb"></a-asset-item>
+            <a-asset-item id="model-B" src="3D_Letters/B.glb"></a-asset-item>
+            <a-asset-item id="model-C" src="3D_Letters/C.glb"></a-asset-item>
+            <a-asset-item id="model-D" src="3D_Letters/D.glb"></a-asset-item>
+            <a-asset-item id="model-E" src="3D_Letters/E.glb"></a-asset-item>
+            <a-asset-item id="model-F" src="3D_Letters/F.glb"></a-asset-item>
+            <a-asset-item id="model-G" src="3D_Letters/G.glb"></a-asset-item>
+            <a-asset-item id="model-H" src="3D_Letters/H.glb"></a-asset-item>
+            <a-asset-item id="model-I" src="3D_Letters/I.glb"></a-asset-item>
+            <a-asset-item id="model-J" src="3D_Letters/J.glb"></a-asset-item>
+            <a-asset-item id="model-K" src="3D_Letters/K.glb"></a-asset-item>
+            <a-asset-item id="model-L" src="3D_Letters/L.glb"></a-asset-item>
+            <a-asset-item id="model-M" src="3D_Letters/M.glb"></a-asset-item>
+            <a-asset-item id="model-N" src="3D_Letters/N.glb"></a-asset-item>
+            <a-asset-item id="model-O" src="3D_Letters/O.glb"></a-asset-item>
+            <a-asset-item id="model-P" src="3D_Letters/P.glb"></a-asset-item>
+            <a-asset-item id="model-Q" src="3D_Letters/Q.glb"></a-asset-item>
+            <a-asset-item id="model-R" src="3D_Letters/R.glb"></a-asset-item>
+            <a-asset-item id="model-S" src="3D_Letters/S.glb"></a-asset-item>
+            <a-asset-item id="model-T" src="3D_Letters/T.glb"></a-asset-item>
+            <a-asset-item id="model-U" src="3D_Letters/U.glb"></a-asset-item>
+            <a-asset-item id="model-V" src="3D_Letters/V.glb"></a-asset-item>
+            <a-asset-item id="model-W" src="3D_Letters/W.glb"></a-asset-item>
+            <a-asset-item id="model-X" src="3D_Letters/X.glb"></a-asset-item>
+            <a-asset-item id="model-Y" src="3D_Letters/Y.glb"></a-asset-item>
+            <a-asset-item id="model-Z" src="3D_Letters/Z.glb"></a-asset-item>
+          
+            <img id="img-win" src="Textures/win.png">
+            <img id="img-intro" src="Textures/StartScreen.png">
+            <img id="img-game-logo" src="Textures/GameLogo.png">
+          
+          <!--
+            <a-asset-item id="texture-blue" src="Textures/blue.png"></a-asset-item>
+            <a-asset-item id="texture-green" src="Textures/green.png"></a-asset-item>
+            <a-asset-item id="texture-pink" src="Textures/pink.png"></a-asset-item>
+            <a-asset-item id="texture-red" src="Textures/red.png"></a-asset-item>
+            <a-asset-item id="texture-yellow" src="Textures/yellow.png"></a-asset-item-->
+          
+            <a-asset-item id="LetterBox" src="LetterBoxMain.glb"></a-asset-item>
+          
+        <a-mixin id="cube" geometry="primitive: box; width: 0.33; height: 0.33; depth: 0.33"
+                 hoverable grabbable stretchable draggable
+                 event-set__hoveron="_event: hover-start; material.opacity: 0.7; transparent: true"
+                 event-set__hoveroff="_event: hover-end; material.opacity: 1; transparent: false"
+                 dynamic-body shadow></a-mixin>
+        <a-mixin id="touch"
+                 physics-collider phase-shift
+                 collision-filter="collisionForces: false"
+                 static-body="shape: sphere; sphereRadius: 0.02"
+                 super-hands="colliderEvent: collisions;
+                              colliderEventProperty: els;
+                              colliderEndEvent: collisions;
+                              colliderEndEventProperty: clearedEls;">
+        </a-mixin>
+        <a-mixin
+          id="xrplane"
+          obb-collider
+          material="color: pink"
+          visible="false">
+        </a-mixin>
+        <a-mixin
+          id="table"
+          material="color: pink">
+        </a-mixin>
+      </a-assets>
+      <a-entity>
+      <a-camera positon="0 1.6 0"></a-camera>
+      
+
+        <!-- <a-entity id="blockHand" 
+                  hand-controls="hand: left" 
+                  laser-controls 
+                  raycaster ="objects: #ground, [static-body]; far : 10" 
+                  intersection-spawn="event: click; mixin: voxel">
+        </a-entity>
+        <a-entity id="blockHand" 
+                  hand-controls="hand: right" 
+                  laser-controls
+                  raycaster ="objects: #ground , [static-body]; far : 10" 
+                  intersection-spawn="event: click; mixin: voxel">
+        </a-entity> -->
+
+
+        <a-entity random-letters-from-file="filePath: wordlist.txt; scale: 0.02 0.02 0.02; spacing: 0.5"></a-entity>
+
+        <a-entity id="rhand" mixin="touch"
+                  hand-controls="hand: right">
+        </a-entity>
+        <a-entity id="lhand" mixin="touch"
+                  hand-controls="hand: left">
+        </a-entity>
+      </a-entity>
+      <!--a-entity class="cube" mixin="cube" position="0 5 -0.5" material="color: red"></a-entity>
+    
+      <!-- ground collider keeps objets from falling
+      <a-box static-body width="100" height="0.01" depth="100" visible="false"></a-box> -->
+
+
+      <a-plane static-body position="0 0 0" rotation="-90 0 0" width="10" height="10" color="#7BC8A4" visible="false"></a-plane>
+        
+        <a-box static-body position="0 1 -1" color="#232323" scale="2 0.05 0.5">
+        </a-box>
+        
+        
+        
+        <!--a-entity gltf-model="#LetterBox" position="0 1 -1" scale="0.02 0.02 0.02"></a-entity-->
+        
+        <a-image id="win-panel"
+                 src="#img-win"
+                 position="0 2 -2"
+                 width="1"
+                 height="0.75"
+                 scale="3 2 1"
+                 visible="false">
+        </a-image>
+        
+        <a-image id="introTxt"
+                 src="#img-intro"
+                 position="0 1.6 -2"
+                 width="1"
+                 height="1"
+                 scale="1 1 1">
+        </a-image>
+        
+        <!--a-entity id="introTxt"
+                  position="0 1.75 -2" scale="1 1 1"
+				  text="value: Reach out for the letter
+                        \nUse Grip/Trigger to Pick it up
+                        \nPlace it on the table
+                        \nArrange the letters to make a legit word!;
+				  		color: #000080;
+				  		align: center;
+				  		wrapCount: 25;
+				  		width: 1;
+				  		font: https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/cabin/Cabin-Medium.json;
+				  		shader: msdf">
+		</a-entity-->
+        
+        <a-box start-btn
+               position="0 1.1 -1"
+               scale="0.2 0.05 0.1"
+               color="#008000">
+        </a-box>
+        
+        <a-entity position="0 1.125 -1" scale="1 1 1" rotation="-90 0 0" id="startBtnTxt"
+				  text="value: Let's GO!!;
+				  		color: #000080;
+				  		align: center;
+				  		wrapCount: 50;
+				  		width: 1;
+				  		font: https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/cabin/Cabin-Medium.json;
+				  		shader: msdf">
+        </a-entity>
+        
+        <a-image src="#img-game-logo"
+                 position="0 4 -4"
+                 width="1"
+                 height="0.9"
+                 scale="3 3 1">
+        </a-image>
+     
+    </a-scene>
+        
+  </body>
+</html>

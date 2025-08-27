@@ -1,0 +1,36 @@
+{
+  "name": "memoryquest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "intersection-spawn.js",
+  "scripts": {
+    "build": "webpack",
+		"serve": "webpack serve",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tauke190/MemoryQuest.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Tauke190/MemoryQuest/issues"
+  },
+  "homepage": "https://github.com/Tauke190/MemoryQuest#readme",
+  "dependencies": {
+    "five-server": "^0.3.1",
+    "ratk": "^0.3.0"
+  },
+  "devDependencies": {
+		"copy-webpack-plugin": "^11.0.0",
+		"css-loader": "^5.2.1",
+		"html-webpack-plugin": "^5.3.1",
+		"style-loader": "^2.0.0",
+		"webpack": "^5.33.2",
+		"webpack-cli": "^4.6.0",
+		"webpack-dev-server": "^4.11.1"
+	}
+}
